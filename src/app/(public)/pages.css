@@ -38,6 +38,9 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+.ct-list li {
+  align-items: center;
+}
 /* Palette results jump to /skills#id; clear the sticky topbar. */
 .pg-skills li {
   scroll-margin-top: 72px;
@@ -47,9 +50,6 @@
   box-shadow: var(--shadow-flat);
   border-radius: var(--radius-card);
   padding-inline: 16px;
-}
-.ct-list li {
-  align-items: center;
 }
 .ct-email {
   display: inline-flex;

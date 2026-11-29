@@ -173,6 +173,19 @@
       color var(--dur-feedback) var(--ease-out),
       translate var(--dur-feedback) var(--ease-out);
   }
+  /* Disabled reads as "not now" by a dashed edge, not by fading text below AA. */
+  .ui-button:disabled {
+    cursor: not-allowed;
+    background: transparent;
+    color: var(--ink-3);
+    border-color: var(--line-strong);
+    border-style: dashed;
+    box-shadow: none;
+  }
+  /* Forms' button rule sits above :active for noDescendingSpecificity. */
+  .ui-form > .ui-button {
+    justify-self: start;
+  }
   .ui-button:active:not(:disabled, [aria-disabled="true"]) {
     translate: 0 1px;
     transition-duration: 0ms;
@@ -198,6 +211,10 @@
     color: var(--ink-2);
     font-weight: 400;
   }
+  /* Toast's quiet button sits above the quiet hover for noDescendingSpecificity; its :hover twin stays with the toast. */
+  .ui-toast .ui-button--quiet {
+    color: inherit;
+  }
   .ui-button--quiet:hover:not(:disabled, [aria-disabled="true"]) {
     color: var(--ink);
     background: color-mix(in srgb, var(--ink) 7%, transparent);
@@ -205,15 +222,6 @@
   .ui-button--icon {
     width: var(--control-h);
     padding: 0;
-  }
-  /* Disabled reads as "not now" by a dashed edge, not by fading text below AA. */
-  .ui-button:disabled {
-    cursor: not-allowed;
-    background: transparent;
-    color: var(--ink-3);
-    border-color: var(--line-strong);
-    border-style: dashed;
-    box-shadow: none;
   }
   .ui-button[aria-busy="true"] {
     cursor: progress;
@@ -330,6 +338,16 @@
     border-radius: var(--radius-control);
     background: color-mix(in srgb, var(--ink) 9%, transparent);
     animation: ui-pulse 1600ms var(--ease-flip) infinite alternate;
+  }
+  /* Menu radio dots sit between the skeleton spans for noDescendingSpecificity. */
+  .ui-menu__indicator > span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .ui-menu__indicator:not([data-checked]) > span {
+    visibility: hidden;
   }
   .ui-skeleton > span:last-child:not(:first-child) {
     width: 60%;
@@ -679,6 +697,25 @@
     text-decoration: none;
     transition: color var(--dur-feedback) var(--ease-out);
   }
+  .ui-navigation--bar a {
+    padding: 0 4px;
+    overflow-wrap: anywhere;
+    justify-content: center;
+    text-align: center;
+    min-height: 44px;
+  }
+  /* Breadcrumb and file-error links sit above every a:hover for noDescendingSpecificity. */
+  .ui-breadcrumbs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-h);
+    color: var(--ink-2);
+    text-underline-offset: 3px;
+  }
+  .ui-file__error a {
+    color: inherit;
+    font-weight: 700;
+  }
   .ui-navigation a:hover {
     color: var(--ink);
   }
@@ -691,13 +728,6 @@
   .ui-navigation--bar ul {
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-  }
-  .ui-navigation--bar a {
-    padding: 0 4px;
-    overflow-wrap: anywhere;
-    justify-content: center;
-    text-align: center;
-    min-height: 44px;
   }
 
   .ui-footer {
@@ -728,13 +758,6 @@
     min-width: 0;
     color: var(--ink-3);
   }
-  .ui-breadcrumbs a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--control-h);
-    color: var(--ink-2);
-    text-underline-offset: 3px;
-  }
   .ui-breadcrumbs a:hover {
     color: var(--ink);
   }
@@ -746,9 +769,6 @@
 
   /* ── Forms ──────────────────────────────────────────────── */
 
-  .ui-form > .ui-button {
-    justify-self: start;
-  }
   .ui-form {
     display: grid;
     gap: 24px;
@@ -799,9 +819,6 @@
     scroll-margin-block: 96px; /* keeps the focused field clear of the on-screen keyboard and topbar */
     transition: border-color var(--dur-feedback) var(--ease-out);
   }
-  .ui-input:hover:not(:disabled, [data-disabled]) {
-    border-color: var(--ink);
-  }
   .ui-input:focus-visible {
     outline-offset: 1px;
   }
@@ -815,6 +832,9 @@
     color: var(--ink-3);
     cursor: not-allowed;
   }
+  .ui-input:hover:not(:disabled, [data-disabled]) {
+    border-color: var(--ink);
+  }
   .ui-input[aria-invalid="true"],
   .ui-input[data-invalid] {
     border-color: var(--danger-text);
@@ -826,36 +846,6 @@
     max-height: 60vh;
     field-sizing: content;
     resize: vertical;
-  }
-
-  .ui-search-input {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-  .ui-search-input > .ui-icon {
-    position: absolute;
-    left: 12px;
-    color: var(--ink-3);
-    pointer-events: none;
-  }
-  .ui-search-input input {
-    width: 100%;
-    min-height: 44px;
-    padding: 8px 16px 8px 40px;
-    background: var(--stock);
-    color: var(--ink);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-control);
-    font: inherit;
-    font-size: max(16px, var(--text-base));
-  }
-  .ui-search-input input::placeholder {
-    color: var(--ink-3);
-    opacity: 1;
-  }
-  .ui-search-input input:focus-visible {
-    outline-offset: 1px;
   }
 
   .ui-fieldset {
@@ -901,8 +891,8 @@
     width: 100%;
     max-width: 28rem;
   }
-  .ui-choice[data-disabled] .ui-choice__label,
-  .ui-choice__label:has([data-disabled]) {
+  .ui-choice__label:has([data-disabled]),
+  .ui-choice[data-disabled] .ui-choice__label {
     color: var(--ink-3);
     cursor: not-allowed;
   }
@@ -1099,6 +1089,36 @@
     color: var(--ink-3);
   }
 
+  .ui-search-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .ui-search-input > .ui-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+  .ui-search-input input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 16px 8px 40px;
+    background: var(--stock);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-control);
+    font: inherit;
+    font-size: max(16px, var(--text-base));
+  }
+  .ui-search-input input::placeholder {
+    color: var(--ink-3);
+    opacity: 1;
+  }
+  .ui-search-input input:focus-visible {
+    outline-offset: 1px;
+  }
+
   .ui-progress {
     display: grid;
     gap: 8px;
@@ -1216,10 +1236,6 @@
     font-size: var(--text-sm);
     color: var(--danger-text);
     line-height: var(--leading-ui);
-  }
-  .ui-file__error a {
-    color: inherit;
-    font-weight: 700;
   }
 
   /* ── Disclosure ─────────────────────────────────────────── */
@@ -1414,13 +1430,6 @@
     width: 16px;
     flex: none;
   }
-  .ui-menu__indicator > span {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-  }
-  .ui-menu__indicator:not([data-checked]) > span,
   .ui-menu__check:not([data-selected]) .ui-icon {
     visibility: hidden;
   }
@@ -1488,6 +1497,12 @@
     color: var(--ink-3);
     cursor: pointer;
   }
+  /* The hit area overhangs the 24 px chip so it still reaches the touch size. */
+  .ui-combobox__chip-remove {
+    width: 32px;
+    height: var(--control-h);
+    margin-block: calc((24px - var(--control-h)) / 2);
+  }
   .ui-combobox__action:hover,
   .ui-combobox__chip-remove:hover {
     color: var(--ink);
@@ -1501,12 +1516,6 @@
   .ui-combobox__chip {
     padding-right: 0;
     font-size: var(--text-sm);
-  }
-  /* The hit area overhangs the 24 px chip so it still reaches the touch size. */
-  .ui-combobox__chip-remove {
-    width: 32px;
-    height: var(--control-h);
-    margin-block: calc((24px - var(--control-h)) / 2);
   }
   .ui-combobox__chip[data-highlighted] {
     border-color: var(--ink);
@@ -1698,9 +1707,6 @@
     font-size: var(--text-sm);
     line-height: var(--leading-ui);
     color: color-mix(in srgb, var(--stock) 82%, var(--ink));
-  }
-  .ui-toast .ui-button--quiet {
-    color: inherit;
   }
   .ui-toast .ui-button--quiet:hover {
     background: color-mix(in srgb, var(--stock) 14%, transparent);
