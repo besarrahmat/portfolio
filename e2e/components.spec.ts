@@ -26,6 +26,7 @@ const seriousViolations = async (page: Page) => {
 test.describe("/components", () => {
   for (const colorScheme of ["light", "dark"] as const)
     test(`no serious axe violations (${colorScheme})`, async ({ page }) => {
+      test.slow(); // axe on the full component page takes 25–37 s under a loaded `next dev`
       await page.emulateMedia({ colorScheme });
       await gotoHydrated(page);
       expect(await seriousViolations(page)).toEqual([]);
@@ -34,6 +35,7 @@ test.describe("/components", () => {
   test("no serious axe violations in forced colours with reduced motion", async ({
     page,
   }) => {
+    test.slow(); // same axe run as above
     await page.emulateMedia({
       forcedColors: "active",
       reducedMotion: "reduce",
