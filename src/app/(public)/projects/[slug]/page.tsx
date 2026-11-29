@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { cache, Suspense } from "react";
+import { cache, Fragment, Suspense } from "react";
 import { Badge } from "@/components/ui/badge";
 import { formatSerial } from "@/components/ui/card";
 import { Heading } from "@/components/ui/heading";
@@ -140,7 +140,21 @@ function KeyFacts({ p }: { p: Project }) {
             <StateBadge state={p.state} />
             {live?.visibility === "public" && (
               <Link href={live.url} external={new URL(live.url).hostname}>
-                {new URL(live.url).hostname}
+                {/* Wraps only after a dot at 320 px, never at a hyphen inside a label. */}
+                <span>
+                  {[...new URL(live.url).hostname.matchAll(/[^.]+/g)].map(
+                    (label) => (
+                      <Fragment key={label.index}>
+                        {label.index > 0 && (
+                          <>
+                            .<wbr />
+                          </>
+                        )}
+                        <span className="pd-host">{label[0]}</span>
+                      </Fragment>
+                    ),
+                  )}
+                </span>
               </Link>
             )}
           </dd>

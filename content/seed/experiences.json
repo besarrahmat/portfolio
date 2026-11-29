@@ -11,7 +11,8 @@
     "summary": "Subsidiary of PT MINORI, which works with many clients in Japan.",
     "highlights": [
       "Continues the work started at PT MINORI.",
-      "Leads a team of freelancers and interns on internal AI development projects for individual departments."
+      "Leads a team of freelancers and interns on internal AI development projects for individual departments.",
+      "Works on an internal HRIS: a Go API, a Flutter mobile app, and a Next.js frontend."
     ],
     "skills": ["nextjs", "php"],
     "disclosure": "general",

@@ -14,7 +14,7 @@ Full-stack web developer with 4+ years of shipped work since April 2022. Main st
 ## Experience
 
 **Software Engineer**, Global Collabo Tech · Cikarang Selatan, on-site · Jan 2026 – Present
-- Continues the work started at PT MINORI.
+- Continues the work started at PT MINORI, including an internal HRIS (Go API, Flutter app, Next.js).
 - Leads a team of freelancers and interns on internal AI development projects for individual departments.
 
 **Full Stack Web Developer**, PT MINORI · Cikarang Selatan, on-site · Dec 2023 – Jan 2026
@@ -32,10 +32,10 @@ Full-stack web developer with 4+ years of shipped work since April 2022. Main st
 
 ## Selected projects
 
-- **PolicySemVer** (2026, public): GitHub Action + npm CLI for policy-first semantic versioning of deployed apps. v1.0.1 on GitHub Marketplace and npm. TypeScript, pnpm monorepo, Vitest.
+- **PolicySemVer** (2026, public): GitHub Action + npm CLI for policy-first semantic versioning of deployed apps. v2.0.4 on GitHub Marketplace and npm. TypeScript, pnpm monorepo, Vitest.
 - **Wedding invitation** (2026, private): Next.js + Laravel/Filament with idempotent RSVP and strict CSP; turned into a static archive after the event, with no guest data published.
-- **NIKKE Progression Calculator** (2026, private): three services sharing one Supabase Postgres database: Next.js 16 app (Vercel), NestJS 11 + Prisma 7 API (Railway), Laravel 13 + Filament 5 admin (Laravel Cloud).
-- **Timetables** (2026, private): multi-stage festival schedules with clash detection and device time zones; v1 SvelteKit, v2 Next.js 16 on Cloudflare Workers + D1.
+- **NIKKE Progression Calculator** (2026, private, live): three services sharing one Supabase Postgres database: Next.js 16 app (Vercel), NestJS 11 + Prisma 7 API (Render), Laravel 13 + Filament 5 admin (Laravel Cloud).
+- **Timetables** (2026, private, live): multi-stage festival schedules with clash detection and device time zones; v1 SvelteKit, v2 Next.js 16 on Cloudflare Workers + D1.
 - **This portfolio** (2026, public): Next.js 16 + Hono + D1 on Cloudflare Workers, public read-only API, manage area behind Cloudflare Access.
 
 ## Education
