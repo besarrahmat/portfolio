@@ -153,8 +153,8 @@
 .pd-props__state .ui-badge {
   font-size: var(--text-sm);
 }
-/* The hostname is the proof: never broken at its hyphen. */
-.pd-props__state .ui-link {
+/* The hostname is the proof: never broken at its hyphen, only after a dot (<wbr> in the markup). */
+.pd-host {
   white-space: nowrap;
 }
 /* Stand-alone links in the properties keep the house touch target (docs/DESIGN.md §8). */

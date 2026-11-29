@@ -226,7 +226,11 @@ for (const [label, viewport] of [
 
 test("no horizontal scroll at 320 px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const path of ["/projects", "/projects/nikke-calculator"]) {
+  for (const path of [
+    "/projects",
+    "/projects/nikke-calculator",
+    "/projects/timetables",
+  ]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect(

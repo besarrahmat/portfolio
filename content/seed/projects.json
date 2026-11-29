@@ -44,7 +44,7 @@
         "A separate Lumen 10 API with JWT authentication for the thesis, kept apart from the web app.",
         "A Laravel 10 rebuild of the website with improvements."
       ],
-      "outcome": "The system is still live on the provincial government domain (checked 24 October 2026)."
+      "outcome": "The system is still live on the provincial government domain (checked 28 November 2026)."
     },
     "metrics": [
       {
@@ -102,7 +102,7 @@
     "id": "policy-semver",
     "slug": "policy-semver",
     "title": "PolicySemVer",
-    "tagline": "A versioning GitHub Action and npm CLI, v1.0.1, listed on GitHub Marketplace.",
+    "tagline": "A versioning GitHub Action and npm CLI, v2.0.4, listed on GitHub Marketplace.",
     "summary": "Policy-first semantic versioning for deployed apps: the major version comes from an environment variable, a pull request gets a dry-run comment with the next version, and the version, tag, and release are written only after merge.",
     "role": "Sole author: design, implementation, tests, docs, and releases.",
     "experience_id": null,
@@ -140,12 +140,12 @@
         "Major bumps stay manual through APP_VERSION_MAJOR; pull requests only get a sticky dry-run comment, and writes happen after merge.",
         "Unknown config keys are rejected, and the commit classifier is covered by ranked fixtures (Vitest)."
       ],
-      "outcome": "v1.0.1 released on 2 September 2026, listed on GitHub Marketplace and published to npm."
+      "outcome": "v1.0.1 shipped on 2 September 2026. v2.0.0 (30 October 2026) made release reruns safe, pushes atomic, and logs redacted; v2.0.2 closed edge cases that could leave a release wrong, cancelled, or stuck. The latest release, v2.0.4 (28 November 2026), is on GitHub Marketplace and npm."
     },
     "metrics": [
       {
         "label": "Latest release",
-        "value": "1.0.1",
+        "value": "2.0.4",
         "unit": null,
         "source": "npm view policy-semver version; GitHub releases"
       },
@@ -314,6 +314,12 @@
     "kind": "personal",
     "links": [
       {
+        "label": "Live app",
+        "url": "https://nikke-toolkit.vercel.app",
+        "kind": "live",
+        "visibility": "public"
+      },
+      {
         "label": "Frontend + API monorepo",
         "kind": "repo",
         "visibility": "private"
@@ -324,7 +330,7 @@
         "visibility": "private"
       }
     ],
-    "state": "in_progress",
+    "state": "live",
     "status": "published",
     "case_study": {
       "problem": "A calculator, its API, and an admin panel for master data each fit a different framework and host, but they must agree on one set of data.",
@@ -332,10 +338,11 @@
       "decisions": [
         "The NestJS API owns the schema through Prisma migrations; the Laravel admin only reads and writes rows and never migrates Prisma-owned tables.",
         "A guard blocks destructive Artisan commands (migrate:fresh, db:wipe) when they target the production database.",
-        "Each service deploys natively to its host (Vercel, Railway, Laravel Cloud), with path-filtered CI per package.",
-        "The admin panel connects through the Supabase pooler instead of a managed database, so all three services share one Postgres."
+        "Each service deploys natively to its host (Vercel, Render, Laravel Cloud), with path-filtered CI per package. The API started on Railway and now runs on Render.",
+        "The admin panel connects through the Supabase pooler instead of a managed database, so all three services share one Postgres.",
+        "The weekly NIKKE and banner sync runs on a GitHub Actions schedule instead of the Laravel Cloud scheduler, because the data source blocks Laravel Cloud IPs; artwork is mirrored to Google Drive as a fallback for the source CDN."
       ],
-      "outcome": "Three independently deployable services sharing one Supabase Postgres database."
+      "outcome": "Three independently deployable services sharing one Supabase Postgres database; the calculator is public at nikke-toolkit.vercel.app."
     },
     "metrics": [
       {
@@ -370,7 +377,7 @@
         },
         {
           "id": "api",
-          "label": "NestJS 11 API + Prisma 7 (Railway)",
+          "label": "NestJS 11 API + Prisma 7 (Render)",
           "kind": "service"
         },
         {
@@ -428,22 +435,29 @@
     "kind": "personal",
     "links": [
       {
+        "label": "Live site",
+        "url": "https://timetables.besarrahmat.workers.dev",
+        "kind": "live",
+        "visibility": "public"
+      },
+      {
         "label": "Source",
         "kind": "repo",
         "visibility": "private"
       }
     ],
-    "state": "in_progress",
+    "state": "live",
     "status": "published",
     "case_study": {
       "problem": "Festival-goers juggle overlapping sets on several stages, often across time zones, and organizers need to enter hundreds of slots quickly.",
-      "role": "Built v1 in SvelteKit, then started a v2 rewrite in Next.js 16 on Cloudflare.",
+      "role": "Built v1 in SvelteKit, then rewrote it as v2 in Next.js 16 on Cloudflare Workers and took it to production.",
       "decisions": [
         "v1 (SvelteKit on Cloudflare Pages + D1): timeline and agenda views, favorites, clash detection, shareable URL state, PWA, and a manage area with text and CSV bulk import that previews valid and failed rows before saving.",
         "v2 moves to Next.js 16 + OpenNext on Cloudflare Workers with Drizzle + D1, built on the open-source Studio Admin template for the dashboard shell.",
-        "Time-zone handling lives in small tested utilities, with check scripts for parsing, streams, and time zones."
+        "Time-zone handling lives in small tested utilities, with check scripts for parsing, streams, and time zones.",
+        "Every merge to main reruns CI, records a D1 Time Travel bookmark, applies additive-only migrations, deploys, and smoke-tests production; a check script rejects migrations that rebuild parent tables."
       ],
-      "outcome": "v1 was feature-complete in July 2026; v2 is in progress. Its manage-area pattern is the basis for this portfolio's manage area."
+      "outcome": "v1 was feature-complete in July 2026 and is kept at a git tag. v2 has been live on Cloudflare Workers since 24 November 2026, deployed from main by GitHub Actions. Its manage-area pattern is the basis for this portfolio's manage area."
     },
     "metrics": [],
     "architecture": {

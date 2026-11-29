@@ -49,11 +49,15 @@ async function OverviewContent() {
   const live = projects.filter((p) => p.state === "live");
   // The back of the card is this site's own architecture record, so card and record never disagree.
   const site = projects.find((p) => p.slug === "portfolio")?.architecture;
-  // On the table: proof a hiring tech lead can check now. Live systems first, then this site itself
-  // (the positioning's own proof), topped up from the featured order (critique, Fase 7; ✅ Rahmat).
+  // On the table: proof a hiring tech lead can check now. The first two live systems, then this site
+  // itself (the positioning's own proof), topped up from the featured order (critique, Fase 7; ✅ Rahmat;
+  // this site keeps its slot once more than two records are live, ✅ Rahmat 28 Nov 2026).
   const onTable = [
     ...new Set([
-      ...featured.filter((p) => p.state === "live" || p.slug === "portfolio"),
+      ...featured
+        .filter((p) => p.state === "live" && p.slug !== "portfolio")
+        .slice(0, 2),
+      ...featured.filter((p) => p.slug === "portfolio"),
       ...featured,
     ]),
   ].slice(0, 3);

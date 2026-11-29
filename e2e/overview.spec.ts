@@ -87,7 +87,7 @@ test("ledger, featured records and activity come from D1", async ({ page }) => {
   const ledger = page.locator(".ov-ledger");
   await expect(ledger).toContainText(/\d+ yrs?( \d+ mo)?/);
   await expect(ledger).toContainText("live systems");
-  await expect(ledger).toContainText("v1.0.1");
+  await expect(ledger).toContainText("v2.0.4");
   const table = page.getByRole("region", { name: "On the table" });
   await expect(table.getByRole("link")).not.toHaveCount(0);
   await expect(table.getByRole("listitem").first()).toContainText("No. 001");

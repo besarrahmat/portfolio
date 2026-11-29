@@ -154,10 +154,10 @@
     "main": false
   },
   {
-    "id": "railway",
-    "name": "Railway",
+    "id": "render",
+    "name": "Render",
     "category": "infra",
-    "icon": "railway",
+    "icon": "render",
     "main": false
   },
   {
