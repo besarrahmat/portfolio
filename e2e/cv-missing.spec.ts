@@ -1,22 +1,12 @@
-import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
+import { d1Local } from "./local-d1";
 
 // /cv with no file (docs/PLAN.md Fase 7 🔴). Runs as its own Playwright project after every other spec,
 // because it empties profile.cv_key in the shared local D1 and restores it afterwards.
 const CV_KEY = "cv/Besar-Rachmat-Ikhsan-Pambudi-CV.pdf";
 const setCvKey = (value: string | null) =>
-  execFileSync(
-    "npx",
-    [
-      "wrangler",
-      "d1",
-      "execute",
-      "DB",
-      "--local",
-      "--command",
-      `UPDATE profile SET cv_key = ${value ? `'${value}'` : "NULL"} WHERE id = 1`,
-    ],
-    { stdio: "ignore" },
+  d1Local(
+    `UPDATE profile SET cv_key = ${value ? `'${value}'` : "NULL"} WHERE id = 1`,
   );
 
 test.describe.configure({ mode: "serial" });
