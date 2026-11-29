@@ -4,7 +4,7 @@ Personal portfolio of Besar Rachmat Ikhsan Pambudi: Next.js 16 + Hono + Cloudfla
 
 ## Local development
 
-Needs Node 24 (`.nvmrc`; `engine-strict` blocks other versions).
+Needs Node 26 (`.nvmrc`; `engine-strict` blocks other versions).
 
 ```bash
 npm ci
