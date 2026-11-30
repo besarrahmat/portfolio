@@ -1,35 +1,14 @@
-import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
+import { d1Local } from "./local-d1";
+import { PAGES } from "./warmup";
 
 // Fase 7 🔴: the email alias is never whole in any HTML or RSC payload, only assembled on click.
 // Runs in the local-d1-email project (playwright.config.ts): it sets a test alias in local D1 and clears it after.
 const ALIAS = "portfolio.test@example.com";
 const setAlias = (value: string | null) =>
-  execFileSync(
-    "npx",
-    [
-      "wrangler",
-      "d1",
-      "execute",
-      "DB",
-      "--local",
-      "--command",
-      `UPDATE profile SET contact_email = ${value ? `'${value}'` : "NULL"} WHERE id = 1`,
-    ],
-    { stdio: "ignore" },
+  d1Local(
+    `UPDATE profile SET contact_email = ${value ? `'${value}'` : "NULL"} WHERE id = 1`,
   );
-
-const PAGES = [
-  "/",
-  "/projects",
-  "/projects/sobat-ps",
-  "/experience",
-  "/skills",
-  "/education",
-  "/contact",
-  "/components",
-  "/cv/unavailable",
-];
 
 test.describe.configure({ mode: "serial" });
 test.skip(

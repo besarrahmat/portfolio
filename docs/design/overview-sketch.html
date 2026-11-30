@@ -104,12 +104,12 @@
   .rec { background: var(--stock); border: 1px solid var(--rule); border-radius: var(--radius-card); box-shadow: var(--shadow-flat);
     padding: var(--space-4); display: grid; gap: var(--space-1); text-decoration: none;
     transition: transform var(--dur-ui) var(--ease-out), box-shadow var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out); }
-  .spread:has(.rec:hover, .rec:focus-visible) .rec:not(:hover, :focus-visible),
-  .spread:has(.rec:hover, .rec:focus-visible) .rec:not(:hover, :focus-visible) p { color: var(--ink-3); }
   .rec:hover, .rec:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
   .rec .top { display: flex; justify-content: space-between; font-size: var(--text-xs); color: var(--ink-3); }
   .rec h3 { font-size: var(--text-xl); line-height: var(--leading-heading); }
   .rec p { font-size: var(--text-sm); color: var(--ink-2); line-height: var(--leading-ui); }
+  .spread:has(.rec:hover, .rec:focus-visible) .rec:not(:hover, :focus-visible),
+  .spread:has(.rec:hover, .rec:focus-visible) .rec:not(:hover, :focus-visible) p { color: var(--ink-3); }
   .state.live { color: var(--signal-text); font-weight: 700; }
   .state.live::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: var(--space-1); vertical-align: 1px; }
 
