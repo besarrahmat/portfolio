@@ -191,7 +191,7 @@ Pola admin modern yang ditambahkan: **command palette ⌘K** (Nielsen #7: efisie
 | -------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------- |
 | Bahasa               | TypeScript (strict)                                                                        |                                                    |
 | Framework            | **Next.js 16** (App Router, RSC, Server Actions, React 19.2)                               | React Compiler opsional ❓ (build lebih lambat)    |
-| API publik           | **Hono 4** di `src/app/api/[[...route]]/route.ts` dengan `handle` dari `@hono/vercel`      | Pola resmi hono.dev untuk Next.js. **Hanya GET**   |
+| API publik           | **Hono 5** di `src/app/api/[[...route]]/route.ts` dengan `handle` dari `@hono/vercel`      | Pola resmi hono.dev untuk Next.js. **Hanya GET**   |
 | Hosting              | **Cloudflare Workers** via `@opennextjs/cloudflare`                                        | Mendukung semua minor Next.js 16                   |
 | Database             | **Cloudflare D1** + **Drizzle ORM** + drizzle-kit                                          | Pola sama dengan `timetables`                      |
 | Penyimpanan file     | **Cloudflare R2**                                                                          | CV PDF, gambar proyek                              |
