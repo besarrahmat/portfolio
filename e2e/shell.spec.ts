@@ -237,18 +237,24 @@ test.describe("phone layout", () => {
         ),
       ).toBeLessThanOrEqual(0);
       // Scrolled to the end, the last footer link is still the topmost element where it sits.
-      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      // Retried as a whole: content streamed in after the scroll makes the page taller and moves the link away.
       const last = page
         .getByRole("navigation", { name: "All pages" })
         .getByRole("link")
         .last();
-      const box = await last.boundingBox();
-      if (!box) throw new Error("footer link not laid out");
-      const hit = await page.evaluate(
-        ([x, y]) => document.elementFromPoint(x, y)?.closest("a")?.textContent,
-        [box.x + box.width / 2, box.y + box.height / 2],
-      );
-      expect(hit).toBe("Design system");
+      await expect(async () => {
+        await page.evaluate(() =>
+          window.scrollTo(0, document.body.scrollHeight),
+        );
+        const box = await last.boundingBox();
+        if (!box) throw new Error("footer link not laid out");
+        const hit = await page.evaluate(
+          ([x, y]) =>
+            document.elementFromPoint(x, y)?.closest("a")?.textContent,
+          [box.x + box.width / 2, box.y + box.height / 2],
+        );
+        expect(hit).toBe("Design system");
+      }).toPass({ timeout: 10_000 });
     });
 });
 
