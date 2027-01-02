@@ -999,6 +999,7 @@ Diambil 18 Okt 2026 dari **LinkedIn** (dibaca di browser bawaan saat Rahmat suda
 | 2026-10-25 | Fase 7 polish: semua temuan tersisa dua snapshot critique (P3 + minor) diperbaiki; konten SOBAT-PS/HTSI ke Fase 8, ledger fixed-pitch tetap (keputusan Fase 3); glos sertifikat sementara di kode (`shortcut:`) sampai manage mengelola sertifikat | Permintaan Rahmat ("fix this critiques") | 7 |
 | 2026-10-28 | Fase 7 "Questions to consider" kedua snapshot dicek (yang kedua sempat tidak tersimpan di arsip, sudah ditambahkan): 4 sudah terjawab keputusan sebelumnya; 3 diputuskan sekarang: **diagram membuka record (tanpa tab)**, **sisi belakang kartu memakai komponen Diagram yang sama** (compact, dari arsitektur record `portfolio`), **record tanpa case study = baris tabel saja** | Jawaban Rahmat | 7 |
 | 2026-10-25 | Fase 7 ditutup (kecuali 5-second test, dijadwalkan sebelum Fase 12): halaman publik, `/cv`, OG statis, JSON-LD, email dirakit saat diklik, O/CO; Playwright 71, Vitest 41, build hijau, detector `[]`. **Kriteria "Selesai bila" Fase 7 terpenuhi** | Bukti AFTER | 7 |
+| 2027-01-02 | **XL/Axis memblokir `*.workers.dev` lewat DNS** (CNAME ke `blockpage.xlaxiata.id`), jadi situs tidak terbuka untuk sebagian pengunjung (`ERR_CONNECTION_CLOSED` atau timeout). Domain kustom **tetap di Fase 13**; sampai saat itu keterbatasan ini diterima, dan kode manage tidak dideploy | Keputusan Rahmat; probe Globalping di XL, 0 request di Worker saat video direkam | 7, 13 |
 
 ---
 

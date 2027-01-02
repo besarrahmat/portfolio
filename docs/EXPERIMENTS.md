@@ -9,7 +9,7 @@
 **Peserta:** 3–5 orang, idealnya developer atau orang yang pernah menilai kandidat. Bukan orang yang sudah melihat situs ini.
 
 **Persiapan**
-1. Buka `https://portfolio.besarrahmat.workers.dev/` (setelah Fase 7 dideploy) di HP peserta, atau HP kamu dengan tema mengikuti perangkat.
+1. Buka `https://portfolio.besarrahmat.workers.dev/` (setelah Fase 7 dideploy) di **HP kamu**, tema mengikuti perangkat, dan tunggu sampai selesai dimuat. Jangan kirim link ke peserta: XL/Axis memblokir `*.workers.dev`, dan peserta jadi bisa melihat lebih dari 5 detik.
 2. Jangan scroll. Sembunyikan layar sampai peserta siap.
 
 **Skrip (baca apa adanya)**
